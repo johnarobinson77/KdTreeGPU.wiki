@@ -121,19 +121,19 @@ This completes the building of the Kd Tree. The code shared here also includes a
 All of the examples below were run on 16777216 tuples with 4 dimensions each. 
 All of the CPU examples were run with 8 threads.
 
-CPU version running in MacBook Pro with a 4-core, 2.2 GHz Intel i7
+<nowiki>CPU version running in MacBook Pro with a 4-core, 2.2 GHz Intel i7
 totalTime = 11.88 initTime = 0.12 sortTime = 5.14 removeTime = 0.42 kdTime = 5.97 verifyTime = 0.22
 CPU version running in Win 7 on core i7 running at 3.4 GHz
 totalTime = 14.77 initTime = 0.06 sortTime = 7.05 removeTime = 0.55 kdTime = 6.92 verifyTime = 0.19
 CPU version running on Amazon Web Services G2 node Ubuntu 14.04 
-totalTime = 17.79 initTime = 0.05 sortTime = 8.08 removeTime = 0.62 kdTime = 8.86 verifyTime = 0.17
+totalTime = 17.79 initTime = 0.05 sortTime = 8.08 removeTime = 0.62 kdTime = 8.86 verifyTime = 0.17</nowiki>
 
 All of the GPU examples were run with 1024 threads in 64 blocks.
 
-GPU version running on Amazon Web Services G2 node nVida Grid K520 Ubuntu 14.04 
+<nowiki>GPU version running on Amazon Web Services G2 node nVida Grid K520 Ubuntu 14.04 
 totalTime = 2.371 initTime = 0.081 sortTime + removeTime = 0.823 kdTime = 1.365 verifyTime = 0.101
 GPU version running on an nVidia Titan Black Ubuntu 14.04 
-totalTime = 1.437 initTime = 0.048 sortTime + removeTime = 0.388 kdTime = 0.920 verifyTime = 0.080
+totalTime = 1.437 initTime = 0.048 sortTime + removeTime = 0.388 kdTime = 0.920 verifyTime = 0.080</nowiki>
 
 ====== Multiple GPU Extensions ======
 Multiple GPUs in the same compute node have become the norm on large server farms. Described here is a method for extending the process to two GPUs. Some observations about the original algorithm that allow the cross GPU work to be minimized. Those observations can be used to extend the process to more than two GPUs but this implementation only handles two.
@@ -173,6 +173,5 @@ On a CPU or single GPU algorithm the optimization is minor But on the two GPU im
 
 ====== Multi-GPU Performance ======
 In one example, running on 2 GPUs was 1.9 times faster the running on just one of the 2 GPUs. The slowest part of the Two GPU algorithm is swapping coordinates between the 2 GPUS. The time for that could be significantly reduced by copying the full coordinate array to both GPUs to begin with but at the cost of more memory.
-
 
 
